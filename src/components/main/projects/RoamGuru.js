@@ -3,10 +3,11 @@ import Button from "react-bootstrap/Button";
 import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import Row from "react-bootstrap/Row";
-import { FaExternalLinkAlt } from "react-icons/fa";
+import { FaEnvelope, FaExternalLinkAlt } from "react-icons/fa";
 import roamGuruIco from "../../../assets/images/apps/roamguru-ico.png";
 
 const SITE = "https://roam.guru";
+const INVITE = "mailto:support@roam.guru?subject=RoamGuru%20beta";
 
 function RoamGuru() {
   return (
@@ -28,24 +29,21 @@ function RoamGuru() {
         <Col md="9">
           <h3>RoamGuru</h3>
           <p>
-            A trip-readiness app for every kind of trip &mdash; a solo hike, a
-            road trip with the kids, a team offsite, a cabin weekend with
-            friends. The idea is that readiness is the interface: the night
-            before, one screen answers &ldquo;are we ready?&rdquo; instead of
-            making you reconstruct the answer from memory and six group chats.
-            Packing lists and menus live in a library and get attached to the
-            next trip with whatever does not apply switched off, so a list is
-            written once and reused for years. Checklists record who checked
-            what, people say where they stand (en route, delayed, arrived), and
-            a solo traveler can share a plan with the time they expect to be
-            back. Each trip turns off the readiness steps it does not need
-            &mdash; weather and a check-in time matter on the trail, a meetup
-            point matters for the conference. The outdoor edges are where it
-            gets rigorous: National Weather Service forecasts, nearby places
-            worth a stop, and a cold water advisory computed from measured water
-            temperatures. Finish a trip and it prints a keepsake of where you
-            went, the weather while you were there, and what you carried. The
-            mobile app is{" "}
+            A trip-readiness app for every kind of trip: a solo hike, a road
+            trip with the kids, a team offsite, a cabin weekend with friends.
+            One screen answers the night-before question &mdash; are we ready?
+          </p>
+          <p>
+            Gear lists and menus live in a library and attach to the next trip,
+            with whatever does not apply switched off. Checklists record who
+            checked what. People say where they stand (en route, delayed,
+            arrived), and a solo traveler can share a plan with the time they
+            expect to be back. Trips that need it get National Weather Service
+            forecasts, nearby places, and a cold water advisory from measured
+            water temperatures. Finish one and it prints a keepsake of where you
+            went and what you carried.
+          </p>
+          <p>
             <a
               href="https://reactnative.dev/"
               target="_blank"
@@ -93,8 +91,8 @@ function RoamGuru() {
             >
               SwiftUI
             </a>{" "}
-            Apple Watch app that puts the readiness ring in a watch-face
-            complication. Behind it is a{" "}
+            watch app that puts readiness in a watch-face complication. Behind
+            it, a{" "}
             <a
               href="https://nestjs.com/"
               target="_blank"
@@ -125,8 +123,8 @@ function RoamGuru() {
               rel="noopener noreferrer"
             >
               Firestore
-            </a>
-            , and{" "}
+            </a>{" "}
+            and{" "}
             <a
               href="https://developers.google.com/maps"
               target="_blank"
@@ -134,17 +132,15 @@ function RoamGuru() {
             >
               Google Maps Platform
             </a>
-            . Every piece of the cloud, down to DNS and the secret containers,
-            is{" "}
+            , all of it provisioned in{" "}
             <a
               href="https://www.terraform.io/"
               target="_blank"
               rel="noopener noreferrer"
             >
               Terraform
-            </a>{" "}
-            &mdash; a console click is a written-down exception, not a habit. In
-            active development; iOS TestFlight first.
+            </a>
+            . In active development; iOS TestFlight first.
           </p>
           <Button
             variant="primary"
@@ -156,6 +152,15 @@ function RoamGuru() {
           >
             <FaExternalLinkAlt aria-hidden="true" />
             Visit roam.guru
+          </Button>
+          <Button
+            variant="primary"
+            size="lg"
+            href={INVITE}
+            className="project-btn"
+          >
+            <FaEnvelope aria-hidden="true" />
+            Ask for Invite
           </Button>
         </Col>
       </Row>
