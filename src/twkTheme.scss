@@ -842,6 +842,110 @@ navbar-nav .dropdown-menu {
 }
 
 // *********************
+// SCROLL PILOT (corner control: chevrons down the page, then back to top)
+// *********************
+// The control floats over every section the page has, from the bright
+// yellow-green hero to the near-black projects band, so it cannot borrow the
+// background's contrast -- and it must not steal the page's either. Whatever
+// it covers is something a visitor is trying to read.
+//
+// So it holds back: a barely-there tint and a thin turquoise rim at rest,
+// with the artwork carrying its own dark halo so it stays legible on a pale
+// section without needing a plate behind it. Reach for it -- hover, focus, or
+// a finger on the way to it -- and it firms up into a solid button. No
+// backdrop blur: blur is the one background treatment that makes the words
+// behind it unreadable, which is exactly what we are avoiding.
+//
+// The pill is wide because the artwork is: the Lottie frame is 3300x860, so a
+// disc would either crop the arrows or shrink them to specks. Height follows
+// width through that same ratio -- change one and the other has to move.
+//
+// Sits below the confetti and progress bar in the stack, above page content.
+.scroll-pilot {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 9997;
+  width: 168px;
+  height: 56px;
+  padding: 0.45rem 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  border: 2px solid rgba($themeTurquoise, 0.45);
+  background-color: rgba(16, 22, 31, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  opacity: 0.82;
+  cursor: pointer;
+  transition:
+    transform 0.4s ease,
+    opacity 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    border-color: $themeTurquoise;
+    background-color: rgba(16, 22, 31, 0.88);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.5),
+      0 0 22px rgba($themeTurquoise, 0.45);
+  }
+
+  // Keyboard users get a ring that clears the turquoise rim, so it stays
+  // visible against the control's own color.
+  &:focus-visible {
+    outline: 3px solid $themeVibrantYellowGreen;
+    outline-offset: 3px;
+  }
+}
+
+// At the end of the page the same control turns to face the other way. The
+// rotation is on the button, not the animation, so the circles keep drifting
+// in their own direction and simply travel upward instead.
+.scroll-pilot-up {
+  transform: rotate(180deg);
+}
+
+.scroll-pilot-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  // Stands in for the solid plate we are not drawing: a dark halo on the
+  // circles themselves, so they hold their shape over the yellow-green hero
+  // as well as over the dark bands.
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+
+  // lottie-react renders its own wrapper div around the svg; both have to
+  // fill the pill or the artwork sits in its top-left corner.
+  > div,
+  svg {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .scroll-pilot {
+    right: 1rem;
+    bottom: 1rem;
+    width: 118px;
+    height: 40px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-pilot {
+    transition: none;
+  }
+}
+
+// *********************
 // CURSOR TRAIL (desktop-only confetti/sparkle following the mouse)
 // *********************
 .cursor-trail {
