@@ -21,3 +21,8 @@ export const heroAnimation = null;
 
 // Shown in the site footer.
 export const footerAnimation = null;
+
+// The twin chevrons in the corner scroll control (components/nav/ScrollPilot).
+// Kept exactly as exported; ScrollPilot swaps the author's blue and slate for
+// theme colors at import time -- see ./recolor.js for why it is done there.
+export { default as scrollChevronsAnimation } from "./scroll-chevrons.json";
