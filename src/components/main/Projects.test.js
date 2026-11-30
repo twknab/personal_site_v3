@@ -15,10 +15,10 @@ const titles = () =>
 describe("Projects", () => {
   it("leads with the newest work", () => {
     expect(titles().slice(0, 4)).toEqual([
+      "RoamGuru",
       "Plumber Wars",
       "Mail Digest",
       "CloudBar",
-      "SquirrelStudio",
     ]);
   });
 
@@ -61,6 +61,12 @@ describe("Projects", () => {
     );
     expect(play).toBeTruthy();
     expect(play.textContent).toMatch(/play it/i);
+  });
+
+  it("links RoamGuru to its product site", () => {
+    const link = document.querySelector('a[href="https://roam.guru"]');
+    expect(link).toBeTruthy();
+    expect(link.textContent).toMatch(/visit roam\.guru/i);
   });
 
   it("parks AQI Viewer at the bottom of the list", () => {

@@ -26,12 +26,12 @@ function Projects() {
             Projects
           </SectionHeading>
           {/* Newest work first; the older experiments bring up the rear. */}
+          <RoamGuru />
           <PlumberWars />
           <MailDigest />
           <CloudBar />
           <SquirrelStudio />
           <FrogGarden />
-          <RoamGuru />
           <GearList />
           <HikingTool />
           <FitnessTracker />

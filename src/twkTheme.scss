@@ -1,5 +1,5 @@
 // TODO: Move non-theme color code into component specific SCSS
-// Strategy: search for each class (other than theme colors) and 
+// Strategy: search for each class (other than theme colors) and
 // move the code over to a scss in the same dir as the component file.
 // TODO: Move colors into variable names for re-use and consistency.
 // TODO: Can better leverage scss nesting in various classes-- consider BEM methodology
@@ -53,17 +53,25 @@ $turquoiseLink: #00e6ff;
   background-color: $base;
   background-image:
     radial-gradient(at 12% 18%, rgba($themePurple, 0.35) 0px, transparent 55%),
-    radial-gradient(at 85% 12%, rgba($themeTurquoise, 0.28) 0px, transparent 50%),
-    radial-gradient(at 78% 88%, rgba($themeOrange, 0.30) 0px, transparent 52%),
-    radial-gradient(at 20% 92%, rgba($themeGreen, 0.30) 0px, transparent 55%);
+    radial-gradient(
+      at 85% 12%,
+      rgba($themeTurquoise, 0.28) 0px,
+      transparent 50%
+    ),
+    radial-gradient(at 78% 88%, rgba($themeOrange, 0.3) 0px, transparent 52%),
+    radial-gradient(at 20% 92%, rgba($themeGreen, 0.3) 0px, transparent 55%);
 }
 
 // Subtle film-grain overlay (inline SVG feTurbulence, no extra assets/requests).
 $grain-svg: "data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E";
 
 // Soft, layered modern shadow.
-$shadow-soft: 0 10px 30px -12px rgba(0, 0, 0, 0.55), 0 4px 10px -6px rgba(0, 0, 0, 0.35);
-$shadow-lift: 0 22px 50px -18px rgba(0, 0, 0, 0.6), 0 6px 14px -8px rgba(0, 0, 0, 0.4);
+$shadow-soft:
+  0 10px 30px -12px rgba(0, 0, 0, 0.55),
+  0 4px 10px -6px rgba(0, 0, 0, 0.35);
+$shadow-lift:
+  0 22px 50px -18px rgba(0, 0, 0, 0.6),
+  0 6px 14px -8px rgba(0, 0, 0, 0.4);
 
 // Full-viewport fixed grain overlay for tactile, modern texture.
 .App {
@@ -95,7 +103,12 @@ $shadow-lift: 0 22px 50px -18px rgba(0, 0, 0, 0.6), 0 6px 14px -8px rgba(0, 0, 0
 
 // Gradient-accent text utility used on key headings.
 .gradient-accent {
-  background: linear-gradient(100deg, $themePurple, $themeTurquoise 45%, $themeGreen);
+  background: linear-gradient(
+    100deg,
+    $themePurple,
+    $themeTurquoise 45%,
+    $themeGreen
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -308,7 +321,7 @@ code {
   padding-right: 8px;
 
   &:hover {
-    @extend .shimmer
+    @extend .shimmer;
   }
 }
 
@@ -353,7 +366,9 @@ code {
 .reveal {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
   will-change: opacity, transform;
 }
 
@@ -443,14 +458,16 @@ code {
   background: $themePurple;
   // Psychedelic flowing gradient: deep purple -> electric violet -> magenta ->
   // indigo -> electric blue, looping back. Drifts to feel alive and trippy.
-  background: linear-gradient(115deg,
-      #59169c 0%,
-      #b026ff 22%,
-      #ff2d95 42%,
-      #6a00f4 62%,
-      #2d6cff 80%,
-      #b026ff 90%,
-      #59169c 100%);
+  background: linear-gradient(
+    115deg,
+    #59169c 0%,
+    #b026ff 22%,
+    #ff2d95 42%,
+    #6a00f4 62%,
+    #2d6cff 80%,
+    #b026ff 90%,
+    #59169c 100%
+  );
   background-size: 320% 320%;
   animation: gradientDrift 12s ease infinite;
   color: #b6b6b6;
@@ -468,7 +485,7 @@ code {
 }
 
 // Set hover and active styles for nav dropdown
-.theme-twk-custom-nav-dropdown>.dropdown-menu>a:hover,
+.theme-twk-custom-nav-dropdown > .dropdown-menu > a:hover,
 .dropdown-item.active,
 .dropdown-item:active,
 a.dropdown-item.active {
@@ -511,7 +528,11 @@ navbar-nav .dropdown-menu {
   background-color: $themeVibrantYellowGreen;
   background-image:
     radial-gradient(at 8% 12%, rgba($themeGreen, 0.55) 0px, transparent 45%),
-    radial-gradient(at 92% 18%, rgba($themeTurquoise, 0.40) 0px, transparent 45%),
+    radial-gradient(
+      at 92% 18%,
+      rgba($themeTurquoise, 0.4) 0px,
+      transparent 45%
+    ),
     radial-gradient(at 78% 95%, rgba($themeOrange, 0.45) 0px, transparent 48%),
     url("./assets/images/axiom-bg-pattern.png");
 }
@@ -589,15 +610,17 @@ navbar-nav .dropdown-menu {
   // a still one, rather than dropping the gradient as an invalid value.
   --ring-angle: 0deg;
   // Golden shimmer that echoes the summary's warm lime/amber backdrop.
-  background: conic-gradient(from var(--ring-angle),
-      #fff3b0,
-      #ffd86b,
-      $themeOrange,
-      $themeLightOrange,
-      $themeVibrantYellowGreen,
-      #d8a93a,
-      #ffcf5c,
-      #fff3b0);
+  background: conic-gradient(
+    from var(--ring-angle),
+    #fff3b0,
+    #ffd86b,
+    $themeOrange,
+    $themeLightOrange,
+    $themeVibrantYellowGreen,
+    #d8a93a,
+    #ffcf5c,
+    #fff3b0
+  );
   box-shadow: 0 0 34px 6px rgba($themeOrange, 0.5);
   animation: ringSpin 8s linear infinite;
 }
@@ -724,7 +747,7 @@ navbar-nav .dropdown-menu {
   max-width: 800px;
 
   svg:hover {
-    @extend .shimmer
+    @extend .shimmer;
   }
 }
 
@@ -807,12 +830,14 @@ navbar-nav .dropdown-menu {
   will-change: transform;
   // The site's accent run, left to right in page order: the summary's purple
   // through the toolkit's turquoise and green into the reading card's orange.
-  background: linear-gradient(90deg,
-      $themePurple 0%,
-      $themeTurquoise 30%,
-      $themeGreen 55%,
-      $themeVibrantYellowGreen 78%,
-      $themeOrange 100%);
+  background: linear-gradient(
+    90deg,
+    $themePurple 0%,
+    $themeTurquoise 30%,
+    $themeGreen 55%,
+    $themeVibrantYellowGreen 78%,
+    $themeOrange 100%
+  );
   box-shadow: 0 0 10px rgba($themeTurquoise, 0.55);
 }
 
@@ -839,7 +864,7 @@ navbar-nav .dropdown-menu {
   overflow: hidden;
 
   // Make the Lottie SVG fill the entire viewport so confetti rains edge-to-edge.
-  >div,
+  > div,
   svg {
     width: 100% !important;
     height: 100% !important;
@@ -868,7 +893,11 @@ navbar-nav .dropdown-menu {
   background-color: #2b2440;
   background-image:
     radial-gradient(at 15% 20%, rgba($themePurple, 0.65) 0px, transparent 50%),
-    radial-gradient(at 88% 78%, rgba($themeTurquoise, 0.30) 0px, transparent 50%),
+    radial-gradient(
+      at 88% 78%,
+      rgba($themeTurquoise, 0.3) 0px,
+      transparent 50%
+    ),
     linear-gradient(150deg, #3a2c5c 0%, #221d33 60%, #1a1726 100%),
     url("./assets/images/black-orchid-bg-pattern.png");
   background-blend-mode: screen, screen, normal, overlay;
@@ -924,9 +953,13 @@ navbar-nav .dropdown-menu {
   // at the top is dialled right back so it only cools the edge instead of
   // tinting the whole field.
   background-image:
-    radial-gradient(at 50% 0%, rgba($themeTurquoise, 0.13) 0px, transparent 50%),
+    radial-gradient(
+      at 50% 0%,
+      rgba($themeTurquoise, 0.13) 0px,
+      transparent 50%
+    ),
     radial-gradient(at 74% 100%, rgba(#ffd86b, 0.45) 0px, transparent 60%),
-    radial-gradient(at 14% 86%, rgba(#fff3b0, 0.40) 0px, transparent 55%),
+    radial-gradient(at 14% 86%, rgba(#fff3b0, 0.4) 0px, transparent 55%),
     url("./assets/images/axiom-bg-pattern.png");
   // Keeps the pattern and the glows inside the rounded bottom corners.
   overflow: hidden;
@@ -1063,8 +1096,16 @@ navbar-nav .dropdown-menu {
   // colors read as a tint rather than a background you have to fight. On
   // hover the veil thins and the brand colors come forward.
   background-image:
-    linear-gradient(150deg, rgba(255, 255, 255, 0.87) 0%, rgba(255, 255, 255, 0.7) 100%),
-    linear-gradient(150deg, var(--chip-from, #ffffff) 0%, var(--chip-to, #f4f7ea) 100%);
+    linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.87) 0%,
+      rgba(255, 255, 255, 0.7) 100%
+    ),
+    linear-gradient(
+      150deg,
+      var(--chip-from, #ffffff) 0%,
+      var(--chip-to, #f4f7ea) 100%
+    );
   transition-property: transform, box-shadow, border-color, background-image;
   border: 1px solid rgba(0, 0, 0, 0.14);
   box-shadow: 0 3px 8px -2px rgba(0, 0, 0, 0.45);
@@ -1073,8 +1114,10 @@ navbar-nav .dropdown-menu {
   line-height: 1;
   color: #1d1d1d !important;
   text-decoration: none;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.22s ease, border-color 0.22s ease;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
 
   // Brand-colored spine down the left edge, so each chip is identifiable
   // before you read it and the row isn't four identical white pills.
@@ -1109,10 +1152,19 @@ navbar-nav .dropdown-menu {
     transform: translateY(-3px);
     border-color: var(--chip-accent, rgba(0, 0, 0, 0.3));
     background-image:
-      linear-gradient(150deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%),
-      linear-gradient(150deg, var(--chip-from, #ffffff) 0%, var(--chip-to, #f4f7ea) 100%);
+      linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(255, 255, 255, 0.56) 100%
+      ),
+      linear-gradient(
+        150deg,
+        var(--chip-from, #ffffff) 0%,
+        var(--chip-to, #f4f7ea) 100%
+      );
     // Lift plus a glow tinted to the chip's own brand color.
-    box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.55),
+    box-shadow:
+      0 10px 20px -8px rgba(0, 0, 0, 0.55),
       0 0 14px -4px var(--chip-accent, transparent);
 
     &::before {
@@ -1188,13 +1240,38 @@ navbar-nav .dropdown-menu {
   // Dark base with subtle color glows for a modern, lit-from-within feel.
   background-color: #1d1d1d;
   background-image:
-    radial-gradient(at 15% 10%, rgba($themePurple, 0.30) 0px, transparent 45%),
-    radial-gradient(at 85% 30%, rgba($themeTurquoise, 0.18) 0px, transparent 40%),
-    radial-gradient(at 70% 95%, rgba($themeOrange, 0.20) 0px, transparent 45%);
+    radial-gradient(at 15% 10%, rgba($themePurple, 0.3) 0px, transparent 45%),
+    radial-gradient(
+      at 85% 30%,
+      rgba($themeTurquoise, 0.18) 0px,
+      transparent 40%
+    ),
+    radial-gradient(at 70% 95%, rgba($themeOrange, 0.2) 0px, transparent 45%);
 }
 
 .projects h3 {
   padding-bottom: 0;
+}
+
+// RoamGuru ships its own brush-script wordmark, and that lettering is
+// artwork rather than a typeface -- setting the name in the site's display
+// face would be a different mark. The heading shows the real asset and
+// carries the name beside it in .sr-only text, so the accessible name,
+// the document outline and the project ordering all still read "RoamGuru".
+.project-wordmark {
+  display: block;
+  height: 3.4rem;
+  width: auto;
+  max-width: 100%;
+  margin-bottom: 0.4rem;
+  // Matches the text-shadow the project copy uses against the dark band.
+  filter: drop-shadow(2px 2px 4px #000000);
+}
+
+@media (max-width: 767px) {
+  .project-wordmark {
+    height: 2.8rem;
+  }
 }
 
 .projects p {
@@ -1243,7 +1320,7 @@ navbar-nav .dropdown-menu {
   &:hover {
     padding-top: 30px;
     padding-bottom: 30px;
-    @extend .shimmer
+    @extend .shimmer;
   }
 }
 
@@ -1271,7 +1348,11 @@ navbar-nav .dropdown-menu {
   // stacked card between the Projects band and the Experience card.
   background-color: #10161f;
   background-image:
-    radial-gradient(at 8% 10%, rgba($themeTurquoise, 0.16) 0px, transparent 45%),
+    radial-gradient(
+      at 8% 10%,
+      rgba($themeTurquoise, 0.16) 0px,
+      transparent 45%
+    ),
     radial-gradient(at 92% 18%, rgba($themePurple, 0.24) 0px, transparent 45%),
     radial-gradient(at 50% 100%, rgba($themeGreen, 0.12) 0px, transparent 55%),
     linear-gradient(160deg, #17202e 0%, #10161f 55%, #0b0f15 100%);
@@ -1317,7 +1398,6 @@ navbar-nav .dropdown-menu {
 }
 
 @keyframes shippedPulse {
-
   0%,
   100% {
     opacity: 1;
@@ -1453,7 +1533,9 @@ navbar-nav .dropdown-menu {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: $shadow-soft;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 
   @media (min-width: 768px) {
     flex: unset;
@@ -1462,7 +1544,9 @@ navbar-nav .dropdown-menu {
   &:hover,
   &:focus-within {
     transform: translateY(-6px);
-    box-shadow: $shadow-lift, 0 0 24px -8px var(--shipped-accent);
+    box-shadow:
+      $shadow-lift,
+      0 0 24px -8px var(--shipped-accent);
   }
 }
 
@@ -1590,9 +1674,13 @@ navbar-nav .dropdown-menu {
   box-shadow: $shadow-soft;
   background-color: #12242b;
   background-image:
-    radial-gradient(at 12% 12%, rgba($themeTurquoise, 0.28) 0px, transparent 48%),
+    radial-gradient(
+      at 12% 12%,
+      rgba($themeTurquoise, 0.28) 0px,
+      transparent 48%
+    ),
     radial-gradient(at 88% 20%, rgba($themeGreen, 0.16) 0px, transparent 45%),
-    radial-gradient(at 60% 95%, rgba($themePurple, 0.30) 0px, transparent 50%),
+    radial-gradient(at 60% 95%, rgba($themePurple, 0.3) 0px, transparent 50%),
     linear-gradient(160deg, #17323c 0%, #14252e 60%, #101c22 100%);
   background-blend-mode: screen, screen, screen, normal;
 }
@@ -1766,7 +1854,12 @@ navbar-nav .dropdown-menu {
   font-weight: 700;
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(100deg, $themeTurquoise, $themeGreen 60%, $themeVibrantYellowGreen);
+  background: linear-gradient(
+    100deg,
+    $themeTurquoise,
+    $themeGreen 60%,
+    $themeVibrantYellowGreen
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1988,7 +2081,9 @@ navbar-nav .dropdown-menu {
   color: rgba(255, 255, 255, 0.75);
   font-size: 0.88rem;
   font-weight: 600;
-  transition: background-color 180ms ease-out, color 180ms ease-out;
+  transition:
+    background-color 180ms ease-out,
+    color 180ms ease-out;
 
   &:hover {
     color: #ffffff;
@@ -2000,7 +2095,11 @@ navbar-nav .dropdown-menu {
   }
 
   &.is-active {
-    background: linear-gradient(120deg, rgba($themeTurquoise, 0.35), rgba($themeGreen, 0.3));
+    background: linear-gradient(
+      120deg,
+      rgba($themeTurquoise, 0.35),
+      rgba($themeGreen, 0.3)
+    );
     color: #ffffff;
     box-shadow: inset 0 0 0 1px rgba($themeTurquoise, 0.5);
   }
@@ -2021,7 +2120,9 @@ navbar-nav .dropdown-menu {
   background-color: rgba(0, 0, 0, 0.3);
   color: rgba(255, 255, 255, 0.75);
   font-size: 0.82rem;
-  transition: background-color 160ms ease-out, color 160ms ease-out,
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out,
     border-color 160ms ease-out;
 
   &:hover {
@@ -2086,7 +2187,11 @@ navbar-nav .dropdown-menu {
   background-color: #4a2f63;
   background-image:
     radial-gradient(at 12% 15%, rgba($themePurple, 0.75) 0px, transparent 50%),
-    radial-gradient(at 90% 85%, rgba($themeTurquoise, 0.28) 0px, transparent 50%),
+    radial-gradient(
+      at 90% 85%,
+      rgba($themeTurquoise, 0.28) 0px,
+      transparent 50%
+    ),
     linear-gradient(160deg, #6b3f93 0%, #3f2a5c 60%, #2c1f44 100%),
     url("./assets/images/black-orchid-bg-pattern.png");
   background-blend-mode: screen, screen, normal, overlay;
@@ -2141,11 +2246,15 @@ navbar-nav .dropdown-menu {
   padding: 35px !important;
   border-radius: 25px;
   box-shadow: $shadow-lift;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: $shadow-lift, 0 0 22px -6px rgba($themeTurquoise, 0.5);
+    box-shadow:
+      $shadow-lift,
+      0 0 22px -6px rgba($themeTurquoise, 0.5);
   }
 
   em {
@@ -2166,7 +2275,7 @@ navbar-nav .dropdown-menu {
   background-color: $themeVibrantYellowGreen;
   background-image:
     radial-gradient(at 20% 10%, rgba($themeGreen, 0.45) 0px, transparent 50%),
-    radial-gradient(at 85% 90%, rgba($themeOrange, 0.40) 0px, transparent 50%),
+    radial-gradient(at 85% 90%, rgba($themeOrange, 0.4) 0px, transparent 50%),
     url("./assets/images/axiom-bg-pattern.png");
 }
 
@@ -2232,7 +2341,8 @@ navbar-nav .dropdown-menu {
   object-fit: cover;
   border-radius: 5px;
   background-color: rgba(0, 0, 0, 0.35);
-  box-shadow: 0 4px 10px -3px rgba(0, 0, 0, 0.7),
+  box-shadow:
+    0 4px 10px -3px rgba(0, 0, 0, 0.7),
     0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
@@ -2307,8 +2417,12 @@ navbar-nav .dropdown-menu {
   background-color: rgba(255, 255, 255, 0.06);
   opacity: 0.55;
   cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.18s ease,
-    background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    opacity 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
 
   &:hover {
     opacity: 1;
@@ -2391,7 +2505,9 @@ navbar-nav .dropdown-menu {
     display: none;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.16s ease, transform 0.16s ease,
+    transition:
+      opacity 0.16s ease,
+      transform 0.16s ease,
       display 0.16s allow-discrete;
   }
 
@@ -2527,12 +2643,14 @@ navbar-nav .dropdown-menu {
   background: $themePurple;
   // Psychedelic counterpart to the nav: indigo -> magenta -> violet ->
   // electric blue, looping for a flowing trippy feel.
-  background: linear-gradient(125deg,
-      #6a00f4 0%,
-      #ff2d95 25%,
-      #b026ff 45%,
-      #00d4ff 68%,
-      #6a00f4 100%);
+  background: linear-gradient(
+    125deg,
+    #6a00f4 0%,
+    #ff2d95 25%,
+    #b026ff 45%,
+    #00d4ff 68%,
+    #6a00f4 100%
+  );
   background-size: 320% 320%;
   animation: gradientDrift 13s ease infinite;
 
@@ -2540,7 +2658,7 @@ navbar-nav .dropdown-menu {
   // container padding left to absorb Bootstrap's negative row gutters.
   // Without this, every row hangs 15px past the right edge and the whole
   // page picks up a horizontal scrollbar.
-  >.row {
+  > .row {
     margin-left: 0;
     margin-right: 0;
   }
@@ -2622,7 +2740,9 @@ navbar-nav .dropdown-menu {
   font-size: 12px;
   line-height: 1;
   box-shadow: 0 2px 6px -2px rgba(0, 0, 0, 0.6);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 a.tech-badge {
@@ -2707,8 +2827,10 @@ a.tech-badge {
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0% 2px;
-  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.25s ease, text-shadow 0.25s ease;
+  transition:
+    background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.25s ease,
+    text-shadow 0.25s ease;
 
   svg {
     flex-shrink: 0;
@@ -2720,7 +2842,8 @@ a.tech-badge {
     color: $themeVibrantYellowGreen;
     text-decoration: none;
     background-size: 100% 2px;
-    text-shadow: 0 0 10px rgba($themeVibrantYellowGreen, 0.5),
+    text-shadow:
+      0 0 10px rgba($themeVibrantYellowGreen, 0.5),
       1px 1px 3px rgba(0, 0, 0, 0.65);
 
     svg {
@@ -2812,7 +2935,6 @@ a.tech-badge {
 // ACCESSIBILITY: REDUCED MOTION
 // *********************
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
@@ -2849,7 +2971,11 @@ a.tech-badge {
   border-bottom-right-radius: 15px;
   background-color: #1f1b2e;
   background-image:
-    radial-gradient(at 12% 0%, rgba($themeTurquoise, 0.22) 0px, transparent 52%),
+    radial-gradient(
+      at 12% 0%,
+      rgba($themeTurquoise, 0.22) 0px,
+      transparent 52%
+    ),
     radial-gradient(at 88% 100%, rgba($themePurple, 0.42) 0px, transparent 55%),
     url("./assets/images/dark-dot-bg-pattern.png");
 }
@@ -3000,8 +3126,11 @@ a.tech-badge {
 // deliberately do not — but stay tag-shaped rather than becoming buttons.
 .hib-tag-button {
   cursor: pointer;
-  transition: transform 0.18s ease, background 0.18s ease,
-    border-color 0.18s ease, color 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 
   &:hover,
   &:focus-visible {
@@ -3548,8 +3677,11 @@ a.tech-badge {
   gap: 6px;
   color: rgba(255, 255, 255, 0.9) !important;
   text-decoration: none;
-  transition: background 0.18s ease, border-color 0.18s ease,
-    transform 0.18s ease, color 0.18s ease;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    color 0.18s ease;
 
   &:hover,
   &:focus-visible {
