@@ -5,6 +5,7 @@ import Image from "react-bootstrap/Image";
 import Row from "react-bootstrap/Row";
 import { FaEnvelope, FaExternalLinkAlt } from "react-icons/fa";
 import roamGuruIco from "../../../assets/images/apps/roamguru-ico.png";
+import roamGuruWordmark from "../../../assets/images/apps/roamguru-wordmark.png";
 
 const SITE = "https://roam.guru";
 const INVITE = "mailto:support@roam.guru?subject=RoamGuru%20beta";
@@ -27,21 +28,33 @@ function RoamGuru() {
           />
         </Col>
         <Col md="9">
-          <h3>RoamGuru</h3>
+          <h3>
+            <Image
+              src={roamGuruWordmark.src}
+              alt=""
+              className="project-wordmark"
+            />
+            <span className="sr-only">RoamGuru</span>
+          </h3>
           <p>
-            A trip-readiness app for every kind of trip: a solo hike, a road
-            trip with the kids, a team offsite, a cabin weekend with friends.
-            One screen answers the night-before question &mdash; are we ready?
+            A trip-readiness app for every kind of trip, alone or with a crew: a
+            solo hike, a road trip with the kids, a team offsite, a cabin
+            weekend with friends. One screen answers the night-before question
+            &mdash; are we ready?
+          </p>
+          <p>
+            Solo trips get the most out of it. Nobody is double-checking you, so
+            readiness is the second pair of eyes, and sharing a plan with the
+            time you expect to be back means somebody knows where you went.
           </p>
           <p>
             Gear lists and menus live in a library and attach to the next trip,
             with whatever does not apply switched off. Checklists record who
-            checked what. People say where they stand (en route, delayed,
-            arrived), and a solo traveler can share a plan with the time they
-            expect to be back. Trips that need it get National Weather Service
-            forecasts, nearby places, and a cold water advisory from measured
-            water temperatures. Finish one and it prints a keepsake of where you
-            went and what you carried.
+            checked what, and people say where they stand (en route, delayed,
+            arrived). Trips that need it get National Weather Service forecasts,
+            nearby places, and a cold water advisory from measured water
+            temperatures. Finish one and it prints a keepsake of where you went
+            and what you carried.
           </p>
           <p>
             <a
