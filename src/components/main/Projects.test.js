@@ -34,12 +34,10 @@ describe("Projects", () => {
     );
   });
 
-  it("links Mail Digest to its repository", () => {
-    const link = document.querySelector(
-      'a[href="https://github.com/twknab/mail-digest"]',
-    );
-    expect(link).toBeTruthy();
-    expect(link.textContent).toMatch(/view on github/i);
+  it("does not link Mail Digest to its repository, which is private", () => {
+    expect(
+      document.querySelector('a[href*="github.com/twknab/mail-digest"]'),
+    ).toBeNull();
   });
 
   it("links CloudBar to its repository", () => {
