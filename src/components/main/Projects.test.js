@@ -14,7 +14,12 @@ const titles = () =>
 
 describe("Projects", () => {
   it("leads with the newest work", () => {
-    expect(titles().slice(0, 2)).toEqual(["SquirrelStudio", "Frog Garden"]);
+    expect(titles().slice(0, 4)).toEqual([
+      "RoamGuru",
+      "Plumber Wars",
+      "Mail Digest",
+      "CloudBar",
+    ]);
   });
 
   it("keeps the existing projects", () => {
@@ -25,8 +30,41 @@ describe("Projects", () => {
         "HikingTool",
         "Fitness Tracker",
         "Sock It!",
-      ])
+      ]),
     );
+  });
+
+  it("does not link Mail Digest to its repository, which is private", () => {
+    expect(
+      document.querySelector('a[href*="github.com/twknab/mail-digest"]'),
+    ).toBeNull();
+  });
+
+  it("links CloudBar to its repository", () => {
+    const link = document.querySelector(
+      'a[href="https://github.com/twknab/gcp-system-tray-admin"]',
+    );
+    expect(link).toBeTruthy();
+    expect(link.textContent).toMatch(/view on github/i);
+  });
+
+  it("links Plumber Wars to the game and its repository", () => {
+    const repo = document.querySelector(
+      'a[href="https://github.com/twknab/plumber-wars"]',
+    );
+    expect(repo).toBeTruthy();
+    expect(repo.textContent).toMatch(/view on github/i);
+    const play = document.querySelector(
+      'a[href="https://plumberwars.timknab.dev"]',
+    );
+    expect(play).toBeTruthy();
+    expect(play.textContent).toMatch(/play it/i);
+  });
+
+  it("links RoamGuru to its product site", () => {
+    const link = document.querySelector('a[href="https://roam.guru"]');
+    expect(link).toBeTruthy();
+    expect(link.textContent).toMatch(/visit roam\.guru/i);
   });
 
   it("parks AQI Viewer at the bottom of the list", () => {
@@ -35,7 +73,7 @@ describe("Projects", () => {
 
   it("links Frog Garden to its repository", () => {
     const link = document.querySelector(
-      'a[href="https://github.com/twknab/zen-frog-todo"]'
+      'a[href="https://github.com/twknab/zen-frog-todo"]',
     );
     expect(link).toBeTruthy();
     expect(link.textContent).toMatch(/view on github/i);
