@@ -91,7 +91,7 @@ function Stacks() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src={mervan.src} fluid />
+            <Image src={mervan.src} fluid loading="lazy" decoding="async" />
           </a>
         </Col>
         <Col lg className="stack-image ror-image tilt">
@@ -100,7 +100,7 @@ function Stacks() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src={ror.src} fluid />
+            <Image src={ror.src} fluid loading="lazy" decoding="async" />
           </a>
         </Col>
         {/* <Col lg className="stack-image tilt">
@@ -109,7 +109,7 @@ function Stacks() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src={mern.src} fluid />
+            <Image src={mern.src} fluid loading="lazy" decoding="async" />
           </a>
         </Col>
         <Col lg className="stack-image tilt">
@@ -118,7 +118,7 @@ function Stacks() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src={mean.src} fluid />
+            <Image src={mean.src} fluid loading="lazy" decoding="async" />
           </a>
         </Col>
         <Col lg className="stack-image tilt">
@@ -127,7 +127,7 @@ function Stacks() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src={mevn.src} fluid />
+            <Image src={mevn.src} fluid loading="lazy" decoding="async" />
           </a>
         </Col> */}
         <Col lg className="stack-image tilt">
@@ -136,7 +136,7 @@ function Stacks() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src={python.src} fluid />
+            <Image src={python.src} fluid loading="lazy" decoding="async" />
           </a>
         </Col>
         <Col lg className="stack-image tilt lamp-image">
@@ -145,7 +145,7 @@ function Stacks() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src={lamp.src} fluid />
+            <Image src={lamp.src} fluid loading="lazy" decoding="async" />
           </a>
         </Col>
         <Col lg className="stack-image tilt hack-adjust hack-image">
@@ -154,7 +154,7 @@ function Stacks() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image src={hack.src} fluid />
+            <Image src={hack.src} fluid loading="lazy" decoding="async" />
           </a>
         </Col>
       </Row>

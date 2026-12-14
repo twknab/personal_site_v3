@@ -3,6 +3,10 @@
 //   node scripts/fetch-covers.mjs          # download missing covers, then regenerate
 //   node scripts/fetch-covers.mjs --regen  # only regenerate localCovers.js from disk
 //
+// Covers show at 58x87 px: shrink new downloads to 261 px on the long side
+// before committing (`sips -Z 261 -s formatOptions 82 <file>` on a Mac).
+// coverSize.test.js fails on any cover over 60 KB.
+//
 // Why this exists: the Reading section used to hotlink covers.openlibrary.org
 // and archive.org at page load. Those hosts are slow enough to watch, we don't
 // control them, and hotlinking leans on someone else's bandwidth. Covers are
