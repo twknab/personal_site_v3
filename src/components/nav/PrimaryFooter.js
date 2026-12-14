@@ -13,6 +13,7 @@ import {
 } from "react-icons/si";
 import washingtonStateOutline from "../../assets/images/washington-state-outline.png";
 import LottieFigure from "../fun/LottieFigure";
+import WindBar from "../fun/WindBar";
 import { footerAnimation } from "../../assets/lottie";
 
 // Version-segment tints cycled across the dependency badges.
@@ -77,6 +78,7 @@ function PrimaryFooter({ techStack, lastCommit }) {
             </p>
           </Col>
         </Row>
+        <WindBar />
         {techStack && (
           <Row className="tech-stack">
             <Col lg className="tech-stack-col">
