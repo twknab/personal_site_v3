@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   FaApple,
   FaExternalLinkAlt,
@@ -62,7 +62,16 @@ function Drawer({ id, onClose }) {
     closeRef.current?.focus({ preventScroll: true });
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // On phones the sheet is docked to the viewport, so hold the page still
+    // behind it. On wide screens it lives inside the drawn phone and the page
+    // can keep scrolling.
+    const docked = window.matchMedia("(max-width: 767px)").matches;
+    const prevOverflow = document.body.style.overflow;
+    if (docked) document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      if (docked) document.body.style.overflow = prevOverflow;
+    };
   }, [onClose]);
 
   return (
@@ -169,12 +178,24 @@ function Drawer({ id, onClose }) {
   );
 }
 
-// MOCKUP: the Projects section as an iPhone App Library. On wide screens it
-// sits inside a drawn phone; on phones the frame drops away and the library
-// is the page. Tapping an icon opens a sheet with the description and actions.
+// The Projects section as an iPhone App Library. On wide screens it sits
+// inside a drawn phone; on phones the frame drops away and the library is the
+// page. Tapping an icon opens a sheet with the description and actions.
 export default function AppLibrary() {
   const [open, setOpen] = useState(null);
-  const close = () => setOpen(null);
+  const openerRef = useRef(null);
+
+  const openApp = (id) => {
+    openerRef.current = document.activeElement;
+    setOpen(id);
+  };
+
+  // Hand focus back to the icon that opened the sheet, so a keyboard user
+  // picks up where they were rather than at the top of the page.
+  const close = useCallback(() => {
+    setOpen(null);
+    openerRef.current?.focus({ preventScroll: true });
+  }, []);
 
   return (
     <div className="lib-stage">
@@ -190,7 +211,7 @@ export default function AppLibrary() {
           </div>
           <div className="lib-grid">
             {FOLDERS.map((f) => (
-              <Folder key={f.name} folder={f} onOpen={setOpen} />
+              <Folder key={f.name} folder={f} onOpen={openApp} />
             ))}
           </div>
           <div className="lib-home" aria-hidden="true" />

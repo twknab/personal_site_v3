@@ -11,7 +11,7 @@ export const DETAILS = {
   kingsroad: [
     "By day, peasants chop timber, mine gold, hunt and fortify the village. At the first nightfall one player secretly becomes the Sire, who infects the animals, levels up and hunts anyone caught outside. The fallen rise as vampires.",
     "Peasants win by killing the Sire, but every attack on a suspect is a gamble. Vampires win when no peasants remain.",
-    "Built in Godot 4. A headless dedicated server owns the rules and is the only thing that decides what each player can see, so the Sire stays hidden. A small TypeScript lobby hands out invite codes and spins up a server per match.",
+    "Built in Godot 4. A headless dedicated server owns the rules and is the only thing that decides what each player can see, so the Sire stays hidden. A small TypeScript lobby hands out invite codes and spins up a server per match. There's a web build too, so you can play right in the browser.",
   ],
   radian: [
     "Spaces live in a sidebar, each with its own bookmarks, tabs, icon, gradient and, if you want, its own sign-ins. A command bar searches, opens, switches tabs and runs commands from one box, and nothing you type leaves the Mac until you press Return.",

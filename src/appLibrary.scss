@@ -1,5 +1,5 @@
 // *********************
-// APP LIBRARY (MOCKUP: Projects as an iPhone App Library)
+// APP LIBRARY (the Projects section)
 // *********************
 // Wide screens: a drawn phone, centered in the Projects band. Phones: the
 // frame drops away and the library is the page, with the sheet docked to the
@@ -292,9 +292,11 @@ $lib-icon: 60px;
   }
 }
 
-.lib-action,
-.lib-action:visited,
-.share-btn.lib-action {
+// Specific enough to beat the site-wide link colors (.mainContent .row a and
+// its :visited/:hover), which would otherwise turn these buttons cyan.
+.projects .lib-drawer a.lib-action,
+.projects .lib-drawer a.lib-action:visited,
+.projects .lib-drawer .share-btn.lib-action {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -315,8 +317,8 @@ $lib-icon: 60px;
   }
 }
 
-.lib-action-primary,
-.lib-action-primary:visited {
+.projects .lib-drawer a.lib-action-primary,
+.projects .lib-drawer a.lib-action-primary:visited {
   background: #0a84ff;
   &:hover {
     background: #2a95ff;
@@ -391,6 +393,11 @@ $lib-icon: 60px;
   .lib-scrim {
     position: fixed;
   }
+  // Docked to the screen, the sheet has to clear the site's own floating
+  // layers: the scroll-to-top pilot (9997) and the cursor trail (9998).
+  .lib-drawer-layer {
+    z-index: 9999;
+  }
   .lib-drawer {
     position: fixed;
     max-height: 85vh;
@@ -404,8 +411,4 @@ $lib-icon: 60px;
 .projects p.lib-intro {
   text-align: center;
   margin-bottom: 1.5rem;
-}
-
-.lab-projects {
-  padding: 40px 0;
 }

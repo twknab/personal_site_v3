@@ -13,7 +13,7 @@ import sockItIco from "../../../assets/images/apps/sockit-ico.png";
 import squirrelStudioIco from "../../../assets/images/apps/squirrelstudio-ico.png";
 import { DOWNLOADS } from "../projects/downloads";
 
-// MOCKUP data for the App Library take on the Projects section. Blurbs are
+// Every project in the App Library. Blurbs are
 // condensed from each project's card; actions reuse the same links. `year` is
 // when the project started (repo creation or first commit).
 //
@@ -43,11 +43,16 @@ export const APPS = {
     year: 2026,
     icon: kingsroadIco,
     subtitle: "Tower defense meets social deduction",
-    status: "Free · Mac and Windows",
+    status: "Free · Web, Mac and Windows",
     blurb:
       "A 2–8 player PC game. Peasants fortify by day; at the first nightfall one player secretly becomes the Sire, the first vampire, and hunts anyone caught outside.",
     stack: "Godot 4 · TypeScript lobby · Cloud Run · Terraform",
     actions: [
+      {
+        kind: "play",
+        href: DOWNLOADS.kingsRoad.web,
+        label: "Play in your browser",
+      },
       { kind: "mac", href: DOWNLOADS.kingsRoad.mac },
       { kind: "windows", href: DOWNLOADS.kingsRoad.windows },
       { kind: "share", slug: "kingsroad" },
