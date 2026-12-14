@@ -113,8 +113,19 @@ describe("Projects", () => {
     expect(labels.filter((l) => /mac/i.test(l))).toHaveLength(3);
   });
 
+  it("lets Kingsroad be played in the browser", () => {
+    const play = Array.from(
+      document.querySelectorAll(".project-downloads .btn"),
+    ).filter((b) => /play in your browser/i.test(b.textContent));
+    expect(play).toHaveLength(1);
+    expect(play[0].getAttribute("href")).toBe(
+      "https://storage.googleapis.com/kingsroad-dev-web/index.html",
+    );
+  });
+
   it("has a live link behind every download button", () => {
     document.querySelectorAll(".project-downloads .btn").forEach((b) => {
+      if (/play in your browser/i.test(b.textContent)) return;
       expect(b.getAttribute("href")).toMatch(/^https:\/\/drive\.google\.com\//);
     });
     expect(document.querySelector(".project-btn-pending")).toBeNull();

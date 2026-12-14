@@ -3,7 +3,7 @@
 import Link from "next/link";
 import React, { useSyncExternalStore } from "react";
 import Image from "react-bootstrap/Image";
-import { FaApple, FaWindows } from "react-icons/fa";
+import { FaApple, FaPlay, FaWindows } from "react-icons/fa";
 import { platformLine } from "../../../src/lib/shareApps";
 import ShareButton from "../../../src/components/common/ShareButton";
 
@@ -55,6 +55,17 @@ export default function GetAppClient({ app, iconSrc }) {
               </a>
             );
           })}
+          {app.downloads.web && (
+            <a
+              href={app.downloads.web}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`get-app-btn${keys.length ? "" : " get-app-btn-primary"}`}
+            >
+              <FaPlay aria-hidden="true" />
+              Play in your browser
+            </a>
+          )}
         </div>
         <p className="get-app-free">
           Free for {platformLine(app.downloads)} while it&rsquo;s early. Try it

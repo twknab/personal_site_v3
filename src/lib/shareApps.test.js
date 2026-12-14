@@ -21,6 +21,9 @@ describe("shareApps", () => {
   it("names platforms in a sentence", () => {
     expect(platformLine({ mac: "m", windows: "w" })).toBe("Mac and Windows");
     expect(platformLine({ mac: "m" })).toBe("Mac");
+    expect(platformLine({ mac: "m", windows: "w", web: "p" })).toBe(
+      "Mac, Windows and the web",
+    );
     expect(shareUrl("radian")).toBe("https://timknab.dev/get/radian");
   });
 });
