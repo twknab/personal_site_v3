@@ -14,11 +14,12 @@ const titles = () =>
 
 describe("Projects", () => {
   it("leads with the newest work", () => {
-    expect(titles().slice(0, 4)).toEqual([
+    expect(titles().slice(0, 5)).toEqual([
       "RoamGuru",
+      "Kingsroad",
+      "Radian",
+      "SquirrelStudio",
       "Plumber Wars",
-      "Mail Digest",
-      "CloudBar",
     ]);
   });
 
@@ -79,9 +80,54 @@ describe("Projects", () => {
     expect(link.textContent).toMatch(/view on github/i);
   });
 
-  it("gives every project card an icon", () => {
-    const icons = document.querySelectorAll("img.project-icon");
-    expect(icons.length).toBe(titles().length);
-    icons.forEach((img) => expect(img.getAttribute("src")).toBeTruthy());
+  it("gives every project card an icon, or a video in its place", () => {
+    const rows = document.querySelectorAll(".project-row");
+    expect(rows.length).toBe(titles().length);
+    rows.forEach((row) =>
+      expect(
+        row.querySelector(".project-icon, video.project-video"),
+      ).toBeTruthy(),
+    );
+  });
+
+  it("shows the RoamGuru story video with a poster and no autoplay", () => {
+    const video = document.querySelector("video.project-video");
+    expect(video.getAttribute("src")).toBe("/video/roamguru-story.mp4");
+    expect(video.getAttribute("poster")).toBe("/video/roamguru-story.jpg");
+    expect(video.hasAttribute("autoplay")).toBe(false);
+    expect(video.getAttribute("aria-label")).toBeTruthy();
+  });
+
+  it("links RoamGuru to the public TestFlight beta", () => {
+    expect(
+      document.querySelector('a[href^="https://testflight.apple.com/join/"]'),
+    ).toBeTruthy();
+  });
+
+  it("offers a Mac and a Windows build of Kingsroad", () => {
+    const labels = Array.from(
+      document.querySelectorAll(".project-downloads .btn"),
+    ).map((b) => b.textContent);
+    expect(labels.filter((l) => /windows/i.test(l))).toHaveLength(1);
+    // Mac: Kingsroad, Radian and SquirrelStudio.
+    expect(labels.filter((l) => /mac/i.test(l))).toHaveLength(3);
+  });
+
+  it("has a live link behind every download button", () => {
+    document.querySelectorAll(".project-downloads .btn").forEach((b) => {
+      expect(b.getAttribute("href")).toMatch(/^https:\/\/drive\.google\.com\//);
+    });
+    expect(document.querySelector(".project-btn-pending")).toBeNull();
+  });
+
+  it("puts a Share button on each downloadable app", () => {
+    const labels = Array.from(document.querySelectorAll(".project-share")).map(
+      (b) => b.getAttribute("aria-label"),
+    );
+    expect(labels).toEqual([
+      "Share Kingsroad",
+      "Share Radian",
+      "Share SquirrelStudio",
+    ]);
   });
 });
