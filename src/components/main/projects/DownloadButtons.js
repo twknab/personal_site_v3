@@ -1,6 +1,6 @@
 import React from "react";
 import Button from "react-bootstrap/Button";
-import { FaApple, FaExternalLinkAlt, FaWindows } from "react-icons/fa";
+import { FaApple, FaExternalLinkAlt, FaPlay, FaWindows } from "react-icons/fa";
 import { getShareApp } from "../../../lib/shareApps";
 import ShareButton from "../../common/ShareButton";
 
@@ -10,12 +10,30 @@ const PLATFORMS = {
 };
 
 // Renders the download (and optional site) buttons for one project from its
-// entry in downloads.js. Buttons appear in a fixed order: Mac, Windows, site.
+// entry in downloads.js. Buttons appear in a fixed order: web, Mac, Windows,
+// site. The web build leads because it is the one with nothing to install.
 // `share` names the app's /get/<slug> page; when given, a Share button sends
 // that page (which carries the preview card) rather than the raw download.
 function DownloadButtons({ slots, siteLabel = "Visit the site", share }) {
   const shareApp = share ? getShareApp(share) : null;
   const buttons = [];
+
+  if (slots.web) {
+    buttons.push(
+      <Button
+        key="web"
+        variant="primary"
+        size="lg"
+        href={slots.web}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="project-btn"
+      >
+        <FaPlay aria-hidden="true" />
+        Play in your browser
+      </Button>,
+    );
+  }
 
   Object.entries(PLATFORMS).forEach(([key, { icon: Icon, label }]) => {
     if (!(key in slots)) return;

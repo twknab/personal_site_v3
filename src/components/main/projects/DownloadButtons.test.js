@@ -36,6 +36,19 @@ describe("DownloadButtons", () => {
     ]);
   });
 
+  it("leads with a browser build when there is one", () => {
+    render(
+      <DownloadButtons
+        slots={{ mac: "m.dmg", web: "https://play.test/index.html" }}
+      />,
+    );
+    const [web, mac] = buttons();
+    expect(web.textContent).toBe("Play in your browser");
+    expect(web.getAttribute("href")).toBe("https://play.test/index.html");
+    expect(web.getAttribute("target")).toBe("_blank");
+    expect(mac.textContent).toBe("Download for Mac");
+  });
+
   it("renders nothing when a project has no slots", () => {
     const { container } = render(<DownloadButtons slots={{ site: null }} />);
     expect(container).toBeEmptyDOMElement();
