@@ -3,29 +3,36 @@ import Button from "react-bootstrap/Button";
 import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import Row from "react-bootstrap/Row";
-import { FaEnvelope, FaExternalLinkAlt } from "react-icons/fa";
-import roamGuruIco from "../../../assets/images/apps/roamguru-ico.png";
+import { FaApple, FaExternalLinkAlt } from "react-icons/fa";
 import roamGuruWordmark from "../../../assets/images/apps/roamguru-wordmark.png";
 
 const SITE = "https://roam.guru";
-const INVITE = "mailto:support@roam.guru?subject=RoamGuru%20beta";
+const TESTFLIGHT = "https://testflight.apple.com/join/Ny1AfWsX";
 
 function RoamGuru() {
   return (
     <div>
       <Row className="project-row">
-        <Col
-          md="3"
-          className="project-col tilt"
-          onClick={() => window.open(SITE, "_blank")}
-        >
-          <Image
-            src={roamGuruIco.src}
-            alt="RoamGuru app icon"
-            className="project-icon"
-            rounded
-            fluid
+        <Col md="3" className="project-col project-video-col">
+          {/*
+            The 15-second story cut from roam.guru's own homepage, copied from
+            the roam-guru-web repo (public/video/story.mp4). Click-to-play with
+            controls, no autoplay: the card sits mid-page and a moving picture
+            there would pull the eye off everything around it.
+          */}
+          <video
+            className="project-video"
+            src="/video/roamguru-story.mp4"
+            poster="/video/roamguru-story.jpg"
+            aria-label="A fifteen-second video with no sound. A new trip is made in the app, a safety contact follows a hike on a map, and a keepsake print of the hike appears."
+            controls
+            muted
+            playsInline
+            preload="none"
           />
+          <p className="project-video-caption">
+            Recorded in the app, with example trips. No sound.
+          </p>
         </Col>
         <Col md="9">
           <h3>
@@ -36,25 +43,35 @@ function RoamGuru() {
             />
             <span className="sr-only">RoamGuru</span>
           </h3>
-          <p>
-            A trip-readiness app for every kind of trip, alone or with a crew: a
-            solo hike, a road trip with the kids, a team offsite, a cabin
-            weekend with friends. One screen answers the night-before question
-            &mdash; are we ready?
+          <p className="project-tagline">
+            Go out ready. Come home with a story.
           </p>
           <p>
-            Solo trips get the most out of it. Nobody is double-checking you, so
-            readiness is the second pair of eyes, and sharing a plan with the
-            time you expect to be back means somebody knows where you went.
+            The trip app for the whole trip, solo or with a crew: packed and
+            prepared before you go, your people in the loop while you&rsquo;re
+            out, and a keepsake when you&rsquo;re back.
           </p>
           <p>
-            Gear lists and menus live in a library and attach to the next trip,
-            with whatever does not apply switched off. Checklists record who
-            checked what, and people say where they stand (en route, delayed,
-            arrived). Trips that need it get National Weather Service forecasts,
-            nearby places, and a cold water advisory from measured water
-            temperatures. Finish one and it prints a keepsake of where you went
-            and what you carried.
+            <strong>Before.</strong> The night before, it answers in words, not
+            a percentage &mdash; &ldquo;Ready to go&rdquo;, &ldquo;Nearly
+            there&rdquo;, &ldquo;Not yet&rdquo; &mdash; and names the one thing
+            still holding you up, down to whose drysuit isn&rsquo;t packed. Gear
+            lists and menus are built once and attached to every trip like it,
+            and each trip counts only what applies: a river trip gets a float
+            plan, tides and a cold water advisory; a conference gets a meetup
+            spot.
+          </p>
+          <p>
+            <strong>Out there.</strong> One tap says you&rsquo;re heading out,
+            one button says &ldquo;I&rsquo;m OK&rdquo;. A safety network of your
+            own people hears when you set out and when you&rsquo;re home, and if
+            you choose to share location for a trip they follow it on a map,
+            signal quality and all. Run an hour past your Back by time and it
+            asks you first, calmly, before it tells anyone.
+          </p>
+          <p>
+            <strong>Back.</strong> Every finished trip earns a keepsake print
+            and a stamp.
           </p>
           <p>
             <a
@@ -153,7 +170,7 @@ function RoamGuru() {
             >
               Terraform
             </a>
-            . In active development; iOS TestFlight first.
+            . Free in beta on iPhone through TestFlight.
           </p>
           <Button
             variant="primary"
@@ -169,11 +186,13 @@ function RoamGuru() {
           <Button
             variant="primary"
             size="lg"
-            href={INVITE}
+            href={TESTFLIGHT}
+            target="_blank"
+            rel="noopener noreferrer"
             className="project-btn"
           >
-            <FaEnvelope aria-hidden="true" />
-            Ask for Invite
+            <FaApple aria-hidden="true" />
+            Join the TestFlight beta
           </Button>
         </Col>
       </Row>

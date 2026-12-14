@@ -8,8 +8,10 @@ import FitnessTracker from "./projects/FitnessTracker";
 import FrogGarden from "./projects/FrogGarden";
 import GearList from "./projects/GearList";
 import HikingTool from "./projects/HikingTool";
+import KingsRoad from "./projects/KingsRoad";
 import MailDigest from "./projects/MailDigest";
 import PlumberWars from "./projects/PlumberWars";
+import Radian from "./projects/Radian";
 import RoamGuru from "./projects/RoamGuru";
 import SockIt from "./projects/SockIt";
 import SquirrelStudio from "./projects/SquirrelStudio";
@@ -25,12 +27,15 @@ function Projects() {
           <SectionHeading id="projects" label="Projects">
             Projects
           </SectionHeading>
-          {/* Newest work first; the older experiments bring up the rear. */}
+          {/* Newest work first: the apps you can try today lead, the older
+              experiments bring up the rear. */}
           <RoamGuru />
+          <KingsRoad />
+          <Radian />
+          <SquirrelStudio />
           <PlumberWars />
           <MailDigest />
           <CloudBar />
-          <SquirrelStudio />
           <FrogGarden />
           <GearList />
           <HikingTool />

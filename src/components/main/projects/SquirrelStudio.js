@@ -3,6 +3,8 @@ import Col from "react-bootstrap/Col";
 import Image from "react-bootstrap/Image";
 import Row from "react-bootstrap/Row";
 import squirrelStudioIco from "../../../assets/images/apps/squirrelstudio-ico.png";
+import DownloadButtons from "./DownloadButtons";
+import { DOWNLOADS } from "./downloads";
 
 function SquirrelStudio() {
   return (
@@ -11,6 +13,7 @@ function SquirrelStudio() {
         <Col md="3" className="project-col tilt">
           <Image
             src={squirrelStudioIco.src}
+            alt="SquirrelStudio app icon"
             className="project-icon"
             rounded
             fluid
@@ -90,8 +93,12 @@ function SquirrelStudio() {
               TypeScript
             </a>{" "}
             monorepo, so the desktop app and the API agree on it by
-            construction. In private development.
+            construction.
           </p>
+          <DownloadButtons
+            slots={DOWNLOADS.squirrelStudio}
+            share="squirrelstudio"
+          />
         </Col>
       </Row>
     </div>
