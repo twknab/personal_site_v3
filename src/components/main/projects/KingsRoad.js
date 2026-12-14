@@ -66,7 +66,8 @@ function KingsRoad() {
             >
               Terraform
             </a>
-            . Early builds for Mac and Windows go out free.
+            . Early builds for Mac and Windows go out free, and a web build runs
+            right in the browser.
           </p>
           <DownloadButtons slots={DOWNLOADS.kingsRoad} share="kingsroad" />
         </Col>

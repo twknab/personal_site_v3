@@ -52,10 +52,12 @@ export function shareUrl(slug) {
   return `${SITE_URL}/get/${slug}`;
 }
 
-// "Mac and Windows", "Mac" — the platforms that have a published build.
+// "Mac, Windows and the web", "Mac" — the platforms that have a published build.
 export function platformLine(downloads) {
   const names = [];
   if (downloads.mac) names.push("Mac");
   if (downloads.windows) names.push("Windows");
-  return names.join(" and ");
+  if (downloads.web) names.push("the web");
+  if (names.length < 2) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
