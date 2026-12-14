@@ -1,144 +1,160 @@
 import React from "react";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import Projects from "./Projects";
+import { APPS, FOLDERS } from "./library/libraryApps";
+import { DETAILS } from "./library/libraryDetails";
 
-// Note: this suite uses plain DOM queries rather than *ByRole. The pinned
-// jsdom here throws on getComputedStyle with a pseudo-element, which is what
-// dom-accessibility-api calls while computing accessible names.
+// Plain DOM queries rather than *ByRole: the pinned jsdom throws on
+// getComputedStyle with a pseudo-element, which dom-accessibility-api calls
+// while computing accessible names.
 beforeEach(() => {
+  window.matchMedia = jest.fn().mockReturnValue({ matches: false });
   render(<Projects />);
 });
 
-const titles = () =>
-  Array.from(document.querySelectorAll("h3")).map((h) => h.textContent);
+const icon = (name) => document.querySelector(`[aria-label="Open ${name}"]`);
+const sheet = () => document.querySelector(".lib-drawer");
+const open = (name) => fireEvent.click(icon(name));
+const sheetLinks = () =>
+  Array.from(sheet().querySelectorAll(".lib-drawer-actions a")).map((a) => ({
+    text: a.textContent,
+    href: a.getAttribute("href"),
+  }));
 
-describe("Projects", () => {
-  it("leads with the newest work", () => {
-    expect(titles().slice(0, 5)).toEqual([
-      "RoamGuru",
-      "Kingsroad",
-      "Radian",
-      "SquirrelStudio",
-      "Plumber Wars",
+describe("Projects (App Library)", () => {
+  it("shows every project, including the early ones", () => {
+    const shown = new Set(FOLDERS.flatMap((f) => f.apps));
+    expect(shown).toEqual(new Set(Object.keys(APPS)));
+    ["Sock It!", "HikingTool", "Fitness Tracker", "GearList"].forEach((n) =>
+      expect(icon(n)).toBeTruthy(),
+    );
+  });
+
+  it("leads with the newest work in Suggestions", () => {
+    const first = document.querySelector(".lib-folder");
+    expect(first.querySelector(".lib-folder-name").textContent).toBe(
+      "Suggestions",
+    );
+    const names = Array.from(first.querySelectorAll(".lib-icon")).map((b) =>
+      b.getAttribute("aria-label"),
+    );
+    expect(names).toEqual([
+      "Open RoamGuru",
+      "Open Kingsroad",
+      "Open Radian",
+      "Open SquirrelStudio",
     ]);
   });
 
-  it("keeps the existing projects", () => {
-    expect(titles()).toEqual(
-      expect.arrayContaining([
-        "RoamGuru",
-        "GearList",
-        "HikingTool",
-        "Fitness Tracker",
-        "Sock It!",
-      ]),
+  it("gives every app a year, a blurb, a write-up and a loaded icon", () => {
+    Object.entries(APPS).forEach(([id, app]) => {
+      expect(app.year).toBeGreaterThanOrEqual(2017);
+      expect(app.blurb).toBeTruthy();
+      expect(DETAILS[id]?.length).toBeGreaterThan(0);
+      expect(app.icon.src).toBeTruthy();
+    });
+  });
+
+  it("opens a sheet for an app and closes it with Escape", () => {
+    open("Radian");
+    expect(sheet()).toBeTruthy();
+    expect(sheet().getAttribute("role")).toBe("dialog");
+    expect(document.getElementById("lib-drawer-title").textContent).toBe(
+      "Radian",
+    );
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(sheet()).toBeNull();
+  });
+
+  it("returns focus to the icon that opened the sheet", () => {
+    icon("Radian").focus();
+    open("Radian");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(document.activeElement).toBe(icon("Radian"));
+  });
+
+  it("swaps the summary for the full write-up on Read more", () => {
+    open("Plumber Wars");
+    const more = sheet().querySelector(".lib-more");
+    expect(more.getAttribute("aria-expanded")).toBe("false");
+    expect(sheet().querySelector(".lib-drawer-blurb")).toBeTruthy();
+    fireEvent.click(more);
+    expect(more.getAttribute("aria-expanded")).toBe("true");
+    expect(sheet().querySelector(".lib-drawer-blurb")).toBeNull();
+    expect(sheet().querySelectorAll(".lib-drawer-details p")).toHaveLength(
+      DETAILS.plumberwars.length,
     );
   });
 
-  it("does not link Mail Digest to its repository, which is private", () => {
+  it("offers Kingsroad on the web, Mac and Windows, plus a share card", () => {
+    open("Kingsroad");
+    const links = sheetLinks();
+    expect(links.map((l) => l.text)).toEqual([
+      "Play in your browser",
+      "Download for Mac",
+      "Download for Windows",
+    ]);
+    links.forEach((l) => expect(l.href).toMatch(/^https:\/\//));
     expect(
-      document.querySelector('a[href*="github.com/twknab/mail-digest"]'),
-    ).toBeNull();
-  });
-
-  it("links CloudBar to its repository", () => {
-    const link = document.querySelector(
-      'a[href="https://github.com/twknab/gcp-system-tray-admin"]',
-    );
-    expect(link).toBeTruthy();
-    expect(link.textContent).toMatch(/view on github/i);
-  });
-
-  it("links Plumber Wars to the game and its repository", () => {
-    const repo = document.querySelector(
-      'a[href="https://github.com/twknab/plumber-wars"]',
-    );
-    expect(repo).toBeTruthy();
-    expect(repo.textContent).toMatch(/view on github/i);
-    const play = document.querySelector(
-      'a[href="https://plumberwars.timknab.dev"]',
-    );
-    expect(play).toBeTruthy();
-    expect(play.textContent).toMatch(/play it/i);
-  });
-
-  it("links RoamGuru to its product site", () => {
-    const link = document.querySelector('a[href="https://roam.guru"]');
-    expect(link).toBeTruthy();
-    expect(link.textContent).toMatch(/visit roam\.guru/i);
-  });
-
-  it("parks AQI Viewer at the bottom of the list", () => {
-    expect(titles().at(-1)).toBe("AQI Viewer");
-  });
-
-  it("links Frog Garden to its repository", () => {
-    const link = document.querySelector(
-      'a[href="https://github.com/twknab/zen-frog-todo"]',
-    );
-    expect(link).toBeTruthy();
-    expect(link.textContent).toMatch(/view on github/i);
-  });
-
-  it("gives every project card an icon, or a video in its place", () => {
-    const rows = document.querySelectorAll(".project-row");
-    expect(rows.length).toBe(titles().length);
-    rows.forEach((row) =>
-      expect(
-        row.querySelector(".project-icon, video.project-video"),
-      ).toBeTruthy(),
-    );
-  });
-
-  it("shows the RoamGuru story video with a poster and no autoplay", () => {
-    const video = document.querySelector("video.project-video");
-    expect(video.getAttribute("src")).toBe("/video/roamguru-story.mp4");
-    expect(video.getAttribute("poster")).toBe("/video/roamguru-story.jpg");
-    expect(video.hasAttribute("autoplay")).toBe(false);
-    expect(video.getAttribute("aria-label")).toBeTruthy();
-  });
-
-  it("links RoamGuru to the public TestFlight beta", () => {
-    expect(
-      document.querySelector('a[href^="https://testflight.apple.com/join/"]'),
+      sheet().querySelector('[aria-label="Share Kingsroad"]'),
     ).toBeTruthy();
   });
 
-  it("offers a Mac and a Windows build of Kingsroad", () => {
-    const labels = Array.from(
-      document.querySelectorAll(".project-downloads .btn"),
-    ).map((b) => b.textContent);
-    expect(labels.filter((l) => /windows/i.test(l))).toHaveLength(1);
-    // Mac: Kingsroad, Radian and SquirrelStudio.
-    expect(labels.filter((l) => /mac/i.test(l))).toHaveLength(3);
-  });
-
-  it("lets Kingsroad be played in the browser", () => {
-    const play = Array.from(
-      document.querySelectorAll(".project-downloads .btn"),
-    ).filter((b) => /play in your browser/i.test(b.textContent));
-    expect(play).toHaveLength(1);
-    expect(play[0].getAttribute("href")).toBe(
-      "https://storage.googleapis.com/kingsroad-dev-web/index.html",
-    );
-  });
-
-  it("has a live link behind every download button", () => {
-    document.querySelectorAll(".project-downloads .btn").forEach((b) => {
-      if (/play in your browser/i.test(b.textContent)) return;
-      expect(b.getAttribute("href")).toMatch(/^https:\/\/drive\.google\.com\//);
+  it("keeps the Share button on every app that has a share card", () => {
+    ["Kingsroad", "Radian", "SquirrelStudio"].forEach((name) => {
+      open(name);
+      expect(
+        sheet().querySelector(`[aria-label="Share ${name}"]`),
+      ).toBeTruthy();
+      fireEvent.keyDown(window, { key: "Escape" });
     });
-    expect(document.querySelector(".project-btn-pending")).toBeNull();
   });
 
-  it("puts a Share button on each downloadable app", () => {
-    const labels = Array.from(document.querySelectorAll(".project-share")).map(
-      (b) => b.getAttribute("aria-label"),
-    );
-    expect(labels).toEqual([
-      "Share Kingsroad",
-      "Share Radian",
-      "Share SquirrelStudio",
-    ]);
+  it("links Radian and SquirrelStudio to their Mac builds", () => {
+    ["Radian", "SquirrelStudio"].forEach((name) => {
+      open(name);
+      const mac = sheetLinks().find((l) => l.text === "Download for Mac");
+      expect(mac.href).toMatch(/^https:\/\/drive\.google\.com\//);
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+  });
+
+  it("shows RoamGuru's video and its TestFlight and site links", () => {
+    open("RoamGuru");
+    const video = sheet().querySelector("video");
+    expect(video.getAttribute("src")).toBe("/video/roamguru-story.mp4");
+    expect(video.hasAttribute("autoplay")).toBe(false);
+    const hrefs = sheetLinks().map((l) => l.href);
+    expect(hrefs).toContain("https://roam.guru");
+    expect(
+      hrefs.some((h) => h.startsWith("https://testflight.apple.com/")),
+    ).toBe(true);
+  });
+
+  it("does not link Mail Digest's private repository", () => {
+    open("Mail Digest");
+    expect(sheetLinks()).toEqual([]);
+    expect(sheet().textContent).toMatch(/private repository/i);
+  });
+
+  it("links the projects that are playable or public", () => {
+    const expected = {
+      "Plumber Wars": "https://plumberwars.timknab.dev",
+      "Frog Garden": "https://zenfrog.netlify.app",
+      CloudBar: "https://github.com/twknab/gcp-system-tray-admin",
+    };
+    Object.entries(expected).forEach(([name, href]) => {
+      open(name);
+      expect(sheetLinks().map((l) => l.href)).toContain(href);
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+  });
+
+  it("holds the page still behind a docked sheet on phones, and lets go", () => {
+    window.matchMedia.mockReturnValue({ matches: true });
+    open("Radian");
+    expect(document.body.style.overflow).toBe("hidden");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(document.body.style.overflow).toBe("");
   });
 });
