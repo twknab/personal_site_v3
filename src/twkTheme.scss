@@ -3959,3 +3959,42 @@ a.tech-badge {
     background: rgba(255, 255, 255, 0.1);
   }
 }
+
+// *********************
+// WIND BAR (live Windy map of Washington under the footer tagline, #55)
+// *********************
+// A .row, so it inherits the 2000px cap even inside the full-bleed footer.
+.footer .row.wind-bar {
+  padding-top: 0 !important;
+  padding-bottom: 10px !important;
+}
+
+.wind-bar-figure {
+  margin: 0;
+}
+
+.wind-bar-map {
+  display: block;
+  width: 100%;
+  height: 280px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  @media (max-width: 767px) {
+    height: 220px;
+  }
+}
+
+.footer .wind-bar-caption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+  }
+}
