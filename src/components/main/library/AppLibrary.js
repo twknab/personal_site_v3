@@ -32,7 +32,7 @@ function AppIcon({ id, onOpen, size = "lg" }) {
       aria-label={`Open ${app.name}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
-      <img src={app.icon.src} alt="" />
+      <img src={app.icon.src} alt="" loading="lazy" decoding="async" />
     </button>
   );
 }
@@ -111,7 +111,7 @@ function Drawer({ id, onClose }) {
         />
         <div className="lib-drawer-head">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
-          <img src={app.icon.src} alt="" className="lib-drawer-icon" />
+          <img src={app.icon.src} alt="" className="lib-drawer-icon" loading="lazy" decoding="async" />
           <div>
             <h3 id="lib-drawer-title" className="lib-drawer-name">
               {app.name}

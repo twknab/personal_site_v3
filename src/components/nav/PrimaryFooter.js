@@ -66,7 +66,7 @@ function PrimaryFooter({ techStack, lastCommit }) {
           <Col lg>
             <p className="crafted-tag">
               <span className="wa-state">
-                <Image src={washingtonStateOutline.src} />
+                <Image src={washingtonStateOutline.src} loading="lazy" decoding="async" />
               </span>
               <span className="crafted-with-care">
                 Crafted with{" "}
