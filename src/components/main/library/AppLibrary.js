@@ -54,6 +54,7 @@ function Drawer({ id, onClose }) {
   const app = APPS[id];
   const details = DETAILS[id] || [];
   const closeRef = useRef(null);
+  const sheetRef = useRef(null);
   const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
@@ -62,6 +63,16 @@ function Drawer({ id, onClose }) {
     closeRef.current?.focus({ preventScroll: true });
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
+    // A tap anywhere outside the sheet shrinks it back down, not only on the
+    // dimmed screen inside the phone: on wide screens most of the page sits
+    // outside the drawn phone, where the scrim can't reach.
+    const onOutside = (e) => {
+      // composedPath is fixed at dispatch, so a tap on something inside that
+      // re-renders away (Read more swapping the summary) still counts as inside.
+      if (sheetRef.current && !e.composedPath().includes(sheetRef.current))
+        onClose();
+    };
+    document.addEventListener("click", onOutside);
     // On phones the sheet is docked to the viewport, so hold the page still
     // behind it. On wide screens it lives inside the drawn phone and the page
     // can keep scrolling.
@@ -70,6 +81,7 @@ function Drawer({ id, onClose }) {
     if (docked) document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.removeEventListener("click", onOutside);
       if (docked) document.body.style.overflow = prevOverflow;
     };
   }, [onClose]);
@@ -84,6 +96,7 @@ function Drawer({ id, onClose }) {
         onClick={onClose}
       />
       <div
+        ref={sheetRef}
         className="lib-drawer"
         role="dialog"
         aria-modal="true"

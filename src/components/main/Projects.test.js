@@ -157,4 +157,12 @@ describe("Projects (App Library)", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(document.body.style.overflow).toBe("");
   });
+
+  it("closes the sheet on a tap anywhere outside it, but not inside", () => {
+    open("Radian");
+    fireEvent.click(sheet().querySelector(".lib-drawer-blurb"));
+    expect(sheet()).toBeTruthy();
+    fireEvent.click(document.body);
+    expect(sheet()).toBeNull();
+  });
 });
