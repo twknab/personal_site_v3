@@ -7,7 +7,7 @@ export const DETAILS = {
     "Before you go, it tells you in plain words whether you're ready: Ready to go, Nearly there, or Not yet, and names the one thing still holding you up, right down to whose drysuit isn't packed.",
     "Build a gear list or a menu once and reuse it on every trip like it. Each trip only asks about what applies: a river day gets a float plan, tides and a cold water advisory; a conference gets a meetup spot.",
     "Out there, one tap says you're heading out and one button says you're OK. Your own people hear when you leave and when you're home, and if you run an hour past your Back by time it checks with you first, calmly, before it tells anyone.",
-    "Every finished trip earns a keepsake print and a stamp, and your watch shows how ready you are at a glance. HikingTool and GearList were the first drafts of this idea. RoamGuru is where it grew up.",
+    "Every finished trip earns a keepsake print and a stamp, and your watch shows how ready you are at a glance. It grew out of HikingTool and GearList, which each did one thing for one kind of trip. RoamGuru is what happened when I stopped limiting it to hiking.",
   ],
   kingsroad: [
     "By day, everyone chops timber, mines gold, hunts and shores up the village. At the first nightfall one player secretly becomes the Sire, turns the animals, and starts hunting anyone caught outside. Whoever falls rises as a vampire.",
@@ -46,11 +46,11 @@ export const DETAILS = {
   ],
   gearlist: [
     "Build gear lists and gear items, put items in lists or lists inside items, and see what everything weighs, right down to your real pack weight before it's on your back.",
-    "Built in 2019. Along with HikingTool, it's where RoamGuru's packing ideas first showed up.",
+    "Built in 2019. Like HikingTool, it worked, but only for one kind of trip and one job. Packing needed to know about the rest of the trip too, and that's a big part of why RoamGuru exists.",
   ],
   hikingtool: [
     "Plan a hike, estimate how long it'll take with a formula adapted from a backpacking book, and write up how it went afterwards.",
-    "My first real full-stack app, from wireframes to deploy, and the very first draft of what became RoamGuru.",
+    "My first real full-stack app, from wireframes to deploy, and RoamGuru's great-grandparent. It only knew about hiking, and building it is how I realized a good trip tool had to go well beyond one activity.",
   ],
   aqiviewer: [
     "Built during a wildfire smoke season. Save your city and the air quality number you personally care about, and it tells you whether today is over that line.",

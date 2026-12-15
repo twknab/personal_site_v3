@@ -148,7 +148,7 @@ export const APPS = {
     subtitle: "Pack lists with real weights",
     status: "Classic",
     blurb:
-      "Pack lists that know what everything weighs, so you know your pack weight before it's on your back. An early sketch of RoamGuru.",
+      "Pack lists that know what everything weighs, so you know your pack weight before it's on your back. It only did packing, and RoamGuru grew from needing more.",
     stack: "Vue · Node · Express · Mongo",
     actions: [
       { kind: "github", href: "https://github.com/twknab/gear_list_MEVN" },
@@ -161,7 +161,7 @@ export const APPS = {
     subtitle: "Trip planning and risk awareness",
     status: "Classic",
     blurb:
-      "My first real full-stack app: plan a hike, estimate how long it'll take, and write up how it went. RoamGuru's great-grandparent.",
+      "My first real full-stack app: plan a hike, estimate how long it'll take, and write up how it went. RoamGuru's great-grandparent, back when it only knew hiking.",
     stack: "AngularJS · Node · Express · Mongo",
     actions: [{ kind: "github", href: "https://github.com/twknab/mean_hike" }],
   },
