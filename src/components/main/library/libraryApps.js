@@ -26,7 +26,7 @@ export const APPS = {
     subtitle: "Go out ready. Come home with a story.",
     status: "Beta on iPhone",
     blurb:
-      "The trip app for the whole trip, solo or with a crew: packed and prepared before you go, your people in the loop while you're out, and a keepsake when you're back.",
+      "My passion project, the trip app for the whole trip: ready before you go, your people in the loop while you're out, and a keepsake when you're home.",
     stack: "React Native · Expo · NestJS · Cloud Run · Firestore · SwiftUI",
     video: "/video/roamguru-story.mp4",
     poster: "/video/roamguru-story.jpg",
@@ -45,7 +45,7 @@ export const APPS = {
     subtitle: "Tower defense meets social deduction",
     status: "Free · Web, Mac and Windows",
     blurb:
-      "A 2–8 player PC game. Peasants fortify by day; at the first nightfall one player secretly becomes the Sire, the first vampire, and hunts anyone caught outside.",
+      "A game for 2–8 friends. Fortify the village by day; at the first nightfall one of you secretly becomes the Sire, the first vampire. Trust no one who's out after dark.",
     stack: "Godot 4 · TypeScript lobby · Cloud Run · Terraform",
     actions: [
       {
@@ -65,7 +65,7 @@ export const APPS = {
     subtitle: "A calm, private browser for the Mac",
     status: "Free · Mac",
     blurb:
-      "Spaces in a sidebar, each with its own colors and sign-ins. Ads, trackers, third-party cookies and cookie banners handled for you, and Claude in a drawer under the page.",
+      "A browser I'm building: quiet, private, and sorted into spaces. Ads, trackers and cookie banners are dealt with before you see them, and Claude waits in a drawer under the page.",
     stack: "Electron · Chromium · Ghostery engine · Expo · Firebase",
     actions: [
       { kind: "mac", href: DOWNLOADS.radian.mac },
@@ -76,10 +76,10 @@ export const APPS = {
     name: "SquirrelStudio",
     year: 2026,
     icon: squirrelStudioIco,
-    subtitle: "Generative music and visuals, in sync",
+    subtitle: "Make music you can watch",
     status: "Free · Mac",
     blurb:
-      "A desktop studio where one Scene describes both the sound and the picture, and the visuals run off a live analysis of the audio actually playing.",
+      "A real passion project. Describe a mood and Claude builds a scene: a meditative, electronic or psychedelic track, with visuals that breathe along with it. Then sit back, or start turning dials.",
     stack: "Electron · React · Three.js · Tone.js · NestJS · Zod",
     actions: [
       { kind: "mac", href: DOWNLOADS.squirrelStudio.mac },
@@ -93,7 +93,7 @@ export const APPS = {
     subtitle: "A 16-bit arcade game for G's Plumbing",
     status: "Play in the browser",
     blurb:
-      "Race a foul-mouthed rival truck across Seattle, then fix the job: sixteen real Puget Sound plumbing calls, each broken into the steps a pro actually takes.",
+      "A 16-bit arcade game for my friends at G's Plumbing: race a foul-mouthed rival truck across Seattle, then fix sixteen real Puget Sound plumbing calls the way a pro would.",
     stack: "Phaser · Web Audio · Cloud Text-to-Speech · Firestore",
     actions: [
       { kind: "play", href: "https://plumberwars.timknab.dev" },
@@ -107,7 +107,7 @@ export const APPS = {
     subtitle: "Google Cloud in your menu bar",
     status: "macOS",
     blurb:
-      "Month-to-date spend against budget, what's deployed across every project, and whether any of it is on fire. Read-only is enforced by a guard, not promised.",
+      "Google Cloud spend, what's deployed, and whether anything is on fire, right in the Mac menu bar. It can look, but it can't touch.",
     stack: "TypeScript · SwiftBar · BigQuery",
     actions: [
       {
@@ -123,7 +123,7 @@ export const APPS = {
     subtitle: "Only the mail that needs a person",
     status: "Private",
     blurb:
-      "Reads several accounts three times a weekday and reports only what actually needs you. Read-only by construction, with a checker that proves it.",
+      "Three times a weekday it reads my inboxes and tells me only what actually needs me. Everything else can wait.",
     stack: "Python · launchd · SwiftBar · Claude",
     actions: [],
   },
@@ -134,7 +134,7 @@ export const APPS = {
     subtitle: "A to-do list you tend like a garden",
     status: "Live on the web",
     blurb:
-      "Swallow your frog first, then watch a bonsai grow through the day as frog friends gather. Progress rewarded organically, not with streaks.",
+      "Do the task you're dreading first, then watch a bonsai grow through the day as frog friends gather. No streaks, no scoreboards.",
     stack: "Next.js · TypeScript · MUI · Framer Motion",
     actions: [
       { kind: "site", href: "https://zenfrog.netlify.app", label: "Open it" },
@@ -148,7 +148,7 @@ export const APPS = {
     subtitle: "Pack lists with real weights",
     status: "Classic",
     blurb:
-      "Create gear lists and items, see gross list weights and real-time pack weight, and go out better prepared.",
+      "Pack lists that know what everything weighs, so you know your pack weight before it's on your back. An early sketch of RoamGuru.",
     stack: "Vue · Node · Express · Mongo",
     actions: [
       { kind: "github", href: "https://github.com/twknab/gear_list_MEVN" },
@@ -161,7 +161,7 @@ export const APPS = {
     subtitle: "Trip planning and risk awareness",
     status: "Classic",
     blurb:
-      "Plan hikes with estimated travel times from a backpacking-book algorithm, and keep pre- and post-trip reports.",
+      "My first real full-stack app: plan a hike, estimate how long it'll take, and write up how it went. RoamGuru's great-grandparent.",
     stack: "AngularJS · Node · Express · Mongo",
     actions: [{ kind: "github", href: "https://github.com/twknab/mean_hike" }],
   },
@@ -172,7 +172,7 @@ export const APPS = {
     subtitle: "Is today's air over your line?",
     status: "Classic",
     blurb:
-      "Built during a wildfire smoke season: save your city and the number you care about, and the dashboard says whether today is over it.",
+      "Built during a wildfire smoke season: save your city and the air quality number you care about, and it tells you whether today is over the line.",
     stack: "Rails · Hotwire · PostgreSQL",
     actions: [{ kind: "github", href: "https://github.com/twknab/aqi-viewer" }],
   },
@@ -182,7 +182,7 @@ export const APPS = {
     icon: fitnessTrackerIco,
     subtitle: "Workouts and reps",
     status: "Classic",
-    blurb: "Record workouts and repetitions.",
+    blurb: "Log your workouts and reps.",
     stack: "Python · Django · Bootstrap",
     actions: [
       { kind: "github", href: "https://github.com/twknab/workout_tracker" },
@@ -195,7 +195,7 @@ export const APPS = {
     subtitle: "Real-time chat",
     status: "Classic",
     blurb:
-      "Lightweight real-time chat with timestamps converted to each person's time zone.",
+      "Real-time chat where every timestamp shows up in your own time zone.",
     stack: "Socket.io · Express",
     actions: [
       { kind: "github", href: "https://github.com/twknab/sockets_chat" },
