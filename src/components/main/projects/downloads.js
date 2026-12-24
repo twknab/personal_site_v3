@@ -2,9 +2,13 @@
 // slots from here, so publishing a build, or pulling one, is a one-line change
 // and never touches the card's copy.
 //
-// Builds are hosted on Google Drive for now. A Drive share link opens Drive's
-// own preview page with its Download button, so the cards open these in a new
-// tab rather than trying to download in place.
+// Radian's address never changes: its bucket always holds the newest release
+// under this one name, so a new version needs no change here. This is the
+// pattern to move the others to; Radian's infra/README.md describes it.
+//
+// SquirrelStudio's and Kingsroad's downloads are still on Google Drive. A Drive
+// share link opens Drive's own preview page with its Download button, so the
+// cards open every build in a new tab.
 //
 // `web` is a build that runs in the browser, hosted wherever the project
 // keeps it, and opens in a new tab like the rest.
@@ -16,7 +20,7 @@ export const DOWNLOADS = {
     mac: "https://drive.google.com/file/d/179qvAvtp8NJDPJzFoqNu33mPgeCRvtQJ/view?usp=sharing",
   },
   radian: {
-    mac: "https://drive.google.com/file/d/1WC87BDKEnl5NJIgDFxe3nlHUpzu7X6Mz/view?usp=sharing",
+    mac: "https://storage.googleapis.com/radian-browser-downloads/Radian.dmg",
   },
   kingsRoad: {
     web: "https://storage.googleapis.com/kingsroad-dev-web/index.html",

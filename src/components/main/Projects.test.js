@@ -111,10 +111,16 @@ describe("Projects (App Library)", () => {
   });
 
   it("links Radian and SquirrelStudio to their Mac builds", () => {
-    ["Radian", "SquirrelStudio"].forEach((name) => {
+    const expected = {
+      // The address that always serves the newest release, never a numbered one.
+      Radian:
+        /^https:\/\/storage\.googleapis\.com\/radian-browser-downloads\/Radian\.dmg$/,
+      SquirrelStudio: /^https:\/\/drive\.google\.com\//,
+    };
+    Object.entries(expected).forEach(([name, address]) => {
       open(name);
       const mac = sheetLinks().find((l) => l.text === "Download for Mac");
-      expect(mac.href).toMatch(/^https:\/\/drive\.google\.com\//);
+      expect(mac.href).toMatch(address);
       fireEvent.keyDown(window, { key: "Escape" });
     });
   });
