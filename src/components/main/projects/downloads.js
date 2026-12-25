@@ -2,13 +2,13 @@
 // slots from here, so publishing a build, or pulling one, is a one-line change
 // and never touches the card's copy.
 //
-// Radian's address never changes: its bucket always holds the newest release
-// under this one name, so a new version needs no change here. This is the
-// pattern to move the others to; Radian's infra/README.md describes it.
+// Radian's and Kingsroad's addresses never change: their buckets always hold the
+// newest release under these names, so a new version needs no change here. This
+// is the pattern to move SquirrelStudio to; Radian's infra/README.md describes it.
 //
-// SquirrelStudio's and Kingsroad's downloads are still on Google Drive. A Drive
-// share link opens Drive's own preview page with its Download button, so the
-// cards open every build in a new tab.
+// SquirrelStudio's download is still on Google Drive. A Drive share link opens
+// Drive's own preview page with its Download button, so the cards open every
+// build in a new tab.
 //
 // `web` is a build that runs in the browser, hosted wherever the project
 // keeps it, and opens in a new tab like the rest.
@@ -24,8 +24,8 @@ export const DOWNLOADS = {
   },
   kingsRoad: {
     web: "https://storage.googleapis.com/kingsroad-dev-web/index.html",
-    mac: "https://drive.google.com/file/d/1x4j-v5zEMN2tL0w5N0JwTYLQUyX_in73/view?usp=sharing",
+    mac: "https://storage.googleapis.com/kingsroad-downloads/Kingsroad.dmg",
     windows:
-      "https://drive.google.com/file/d/14vsjr7xQEfkXQT3I8idUaA5QqK3C3r5i/view?usp=sharing",
+      "https://storage.googleapis.com/kingsroad-downloads/Kingsroad-Windows.zip",
   },
 };

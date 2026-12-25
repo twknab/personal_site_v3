@@ -94,7 +94,12 @@ describe("Projects (App Library)", () => {
       "Download for Mac",
       "Download for Windows",
     ]);
-    links.forEach((l) => expect(l.href).toMatch(/^https:\/\//));
+    // The addresses that always serve the newest release, never a numbered one.
+    expect(links.map((l) => l.href)).toEqual([
+      "https://storage.googleapis.com/kingsroad-dev-web/index.html",
+      "https://storage.googleapis.com/kingsroad-downloads/Kingsroad.dmg",
+      "https://storage.googleapis.com/kingsroad-downloads/Kingsroad-Windows.zip",
+    ]);
     expect(
       sheet().querySelector('[aria-label="Share Kingsroad"]'),
     ).toBeTruthy();
