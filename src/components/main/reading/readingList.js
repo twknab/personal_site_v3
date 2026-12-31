@@ -30,10 +30,10 @@ export const readingByYear = [
     year: 2026,
     books: [
       {
-        slug: "jiu-jitsu-without-injuries",
+        slug: "injury-free-jiu-jitsu",
         author: "Cardoso de Freitas, Wander Venerio",
         title:
-          "Jiu-Jitsu Without Injuries: Your Ultimate Guide to Rolling for a Lifetime",
+          "Injury-Free Jiu-Jitsu: Practical Strategies to Preserve Your Body and Train at a High Level",
         publisher: "Self-published",
         year: 2025,
       },
