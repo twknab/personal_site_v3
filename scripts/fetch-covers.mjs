@@ -54,6 +54,7 @@ const REMOTE_SOURCES = {
     "https://media.wiley.com/product_data/coverImage300/27/11198163/1119816327.jpg",
   ],
   // 2026
+  "jiu-jitsu-without-injuries": [olCoverByIsbn("9798287706869")],
   "beachcombers-guide": [
     olCoverByIsbn("9781550178371"),
     olCoverByIsbn("9781550174533"),
