@@ -20,6 +20,7 @@ import emotionalIntelligenceHabits from "../../../assets/images/book-covers/emot
 import engineersSurvivalGuide from "../../../assets/images/book-covers/engineers-survival-guide.jpg";
 import extremeOwnership from "../../../assets/images/book-covers/extreme-ownership.jpg";
 import highIntensityTraining from "../../../assets/images/book-covers/high-intensity-training.jpg";
+import injuryFreeJiuJitsu from "../../../assets/images/book-covers/injury-free-jiu-jitsu.jpg";
 import maxalding from "../../../assets/images/book-covers/maxalding.jpg";
 import mountainIsYou from "../../../assets/images/book-covers/mountain-is-you.jpg";
 import namingThings from "../../../assets/images/book-covers/naming-things.jpg";
@@ -53,6 +54,7 @@ const localCovers = {
   "engineers-survival-guide": engineersSurvivalGuide,
   "extreme-ownership": extremeOwnership,
   "high-intensity-training": highIntensityTraining,
+  "injury-free-jiu-jitsu": injuryFreeJiuJitsu,
   "maxalding": maxalding,
   "mountain-is-you": mountainIsYou,
   "naming-things": namingThings,

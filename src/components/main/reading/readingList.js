@@ -13,14 +13,6 @@
 // (see Reading.js).
 export const currentlyReading = [
   {
-    slug: "navigation-sea-state-weather",
-    author: "Pardy, Michael, JF Marleau, Andrew Woodford and Piper Harris",
-    title:
-      "Navigation, Sea State and Weather: A Paddler's Manual (Freedom of the Seas, Volume 1)",
-    publisher: "SKILS",
-    year: "2020 (2nd ed.)",
-  },
-  {
     slug: "visualizing-google-cloud",
     author: "Vergadia, Priyanka",
     title:
@@ -37,6 +29,22 @@ export const readingByYear = [
   {
     year: 2026,
     books: [
+      {
+        slug: "injury-free-jiu-jitsu",
+        author: "Cardoso de Freitas, Wander Venerio",
+        title:
+          "Injury-Free Jiu-Jitsu: Practical Strategies to Preserve Your Body and Train at a High Level",
+        publisher: "Self-published",
+        year: 2025,
+      },
+      {
+        slug: "navigation-sea-state-weather",
+        author: "Pardy, Michael, JF Marleau, Andrew Woodford and Piper Harris",
+        title:
+          "Navigation, Sea State and Weather: A Paddler's Manual (Freedom of the Seas, Volume 1)",
+        publisher: "SKILS",
+        year: "2020 (2nd ed.)",
+      },
       {
         slug: "clean-craftsmanship",
         author: "Martin, Robert C.",
