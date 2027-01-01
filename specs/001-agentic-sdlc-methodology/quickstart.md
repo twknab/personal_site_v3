@@ -1,7 +1,7 @@
 # Quickstart: validating the How I Build section
 
 ```bash
-cd /Users/twknab/Development/tkv3-worktrees/agentic-showcase
+cd personal_site_v3   # your checkout of this repo
 npm ci
 npm run lint && npx jest && npm run build
 npm run dev      # http://localhost:3000
